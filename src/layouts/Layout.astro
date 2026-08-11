@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Haikù — Volume Two. Five frames from one street.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/satoshi/Satoshi-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="smooth-content" data-page-template="home">
+        <slot />
+      </div>
+    </div>
+    <canvas id="webgl"></canvas>
+    <div class="particles" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <script>
+      import '../app/main';
+    </script>
+  </body>
+</html>

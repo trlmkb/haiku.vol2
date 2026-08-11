@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+import img00016 from '../assets/photos/image00016.jpeg';
+import img00005 from '../assets/photos/image00005.jpeg';
+import img00020 from '../assets/photos/image00020.jpeg';
+import img00011 from '../assets/photos/image00011.jpeg';
+import img00013 from '../assets/photos/image00013.jpeg';
+import img00032 from '../assets/photos/image00032.jpeg';
+
+const tex = async (src: ImageMetadata): Promise<string> =>
+  (await getImage({ src, width: 1000, format: 'webp', quality: 68 })).src;
+
+const t16 = await tex(img00016);
+const t05 = await tex(img00005);
+const t20 = await tex(img00020);
+const t11 = await tex(img00011);
+const t13 = await tex(img00013);
+const t32 = await tex(img00032);
+---
+
+<Layout title="Haikù — Vol Two">
+  <div class="container">
+    <Header />
+    <div class="grid-container">
+      <div class="grid">
+        <h1
+          class="grid__item"
+          style="--r: 1; --c: 5; --s: 5;"
+          data-text-animation
+          data-text-animation-split
+          data-text-animation-in-delay="0.3"
+        >
+          Haikù <br />Vol Two
+        </h1>
+
+        <figure class="grid__item media" style="--r: 1; --c: 1; --s: 4; --ar: 4 / 5;">
+          <img data-webgl src={t16} alt="A figure walking past a graffitied doorway, seen from above." loading="eager" fetchpriority="high" decoding="async" />
+          <figcaption class="caption" data-text-animation>
+            <span class="caption__index">01</span><span class="caption__name">Grey Light</span>
+          </figcaption>
+        </figure>
+
+        <figure class="grid__item media" style="--r: 2; --c: 6; --s: 3; --ar: 3 / 4;">
+          <img data-webgl src={t05} alt="The figure standing on cobblestones holding a printed graphic." decoding="async" />
+          <figcaption class="caption" data-text-animation>
+            <span class="caption__index">02</span><span class="caption__name">Borrowed Stone</span>
+          </figcaption>
+        </figure>
+
+        <p
+          class="grid__item prose"
+          style="--r: 3; --c: 1; --s: 4;"
+          data-text-animation
+          data-text-animation-split
+        >
+          grey light on concrete <br />a hood drawn against the noise <br />the city exhales
+        </p>
+
+        <figure class="grid__item media" style="--r: 4; --c: 3; --s: 3; --ar: 4 / 5;">
+          <img data-webgl src={t20} alt="Overhead view of the figure alone on grey asphalt." decoding="async" />
+          <figcaption class="caption" data-text-animation>
+            <span class="caption__index">03</span><span class="caption__name">Open Grey</span>
+          </figcaption>
+        </figure>
+
+        <figure class="grid__item media media--main" style="--r: 5; --c: 1; --s: 4;">
+          <img data-webgl src={t11} alt="The figure walking toward the camera down a narrow alley, seen from above." decoding="async" />
+          <figcaption class="caption" data-text-animation>
+            <span class="caption__index">04</span><span class="caption__name">The Descent</span>
+          </figcaption>
+        </figure>
+
+        <figure class="grid__item media media--side" style="--r: 5; --c: 6; --s: 3;">
+          <img data-webgl src={t13} alt="A second frame of the same walk, the figure mid-stride." decoding="async" />
+          <figcaption class="caption" data-text-animation>
+            <span class="caption__index">05</span><span class="caption__name">Second Frame</span>
+          </figcaption>
+        </figure>
+
+        <p
+          class="grid__item prose"
+          style="--r: 6; --c: 3; --s: 5;"
+          data-text-animation
+          data-text-animation-split
+        >
+          footsteps fold the lane <br />two frames of the same descent <br />the street keeps the beat
+        </p>
+
+        <figure class="grid__item media" style="--r: 7; --c: 5; --s: 4; --ar: 4 / 5;">
+          <img data-webgl src={t32} alt="The figure standing on a stone sidewalk, looking down at a phone." decoding="async" />
+          <figcaption class="caption" data-text-animation>
+            <span class="caption__index">06</span><span class="caption__name">One Palm</span>
+          </figcaption>
+        </figure>
+
+        <p
+          class="grid__item prose"
+          style="--r: 8; --c: 1; --s: 4;"
+          data-text-animation
+          data-text-animation-split
+        >
+          a screen lights his face <br />the world narrows to one palm <br />then he walks it off
+        </p>
+      </div>
+    </div>
+
+    <section class="outro">
+      <p class="outro__verse" data-text-animation data-text-animation-split>
+        end of the sequence <br />the street folds back into noise <br />he's already gone
+      </p>
+      <a class="outro__cta" href="https://www.haiku.global/" target="_blank" rel="noopener">
+        Stay close ↗
+      </a>
+    </section>
+  </div>
+</Layout>

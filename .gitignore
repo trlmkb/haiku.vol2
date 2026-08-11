@@ -1,0 +1,21 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# vercel
+.vercel/
+
+# os / editor
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+
+# test artifacts
+.playwright-mcp/
+haiku-*.png
+.vercel
